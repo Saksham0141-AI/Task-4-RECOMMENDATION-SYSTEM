@@ -1,0 +1,64 @@
+import java.util.*;
+
+public class Main {
+
+    // Item class
+    static class Item {
+        String name;
+        String category;
+
+        Item(String name, String category) {
+            this.name = name;
+            this.category = category;
+        }
+    }
+
+    // Dataset
+    static List<Item> items = new ArrayList<>();
+
+    public static void main(String[] args) {
+
+        // Sample data
+        items.add(new Item("Inception", "Sci-Fi"));
+        items.add(new Item("Interstellar", "Sci-Fi"));
+        items.add(new Item("The Dark Knight", "Action"));
+        items.add(new Item("Avengers", "Action"));
+        items.add(new Item("The Pursuit of Happyness", "Drama"));
+        items.add(new Item("Forrest Gump", "Drama"));
+        items.add(new Item("Harry Potter", "Fantasy"));
+        items.add(new Item("Lord of the Rings", "Fantasy"));
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("RECOMMENDATION SYSTEM");
+        System.out.println("Available Categories: Sci-Fi, Action, Drama, Fantasy");
+        System.out.print("Enter your preferred category: ");
+
+        String preference = sc.nextLine();
+
+        List<Item> recommendations = recommend(preference);
+
+        System.out.println("\nRecommended Items:");
+        if (recommendations.isEmpty()) {
+            System.out.println("No recommendations found.");
+        } else {
+            for (Item i : recommendations) {
+                System.out.println("- " + i.name);
+            }
+        }
+
+        sc.close();
+    }
+
+    // Content-Based Recommendation
+    static List<Item> recommend(String preference) {
+        List<Item> result = new ArrayList<>();
+
+        for (Item item : items) {
+            if (item.category.equalsIgnoreCase(preference)) {
+                result.add(item);
+            }
+        }
+        return result;
+    }
+}
